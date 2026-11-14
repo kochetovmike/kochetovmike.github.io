@@ -181,6 +181,7 @@
     .tile-about       { grid-column: span 12; grid-row: span 2; }
     .tile-project     { grid-column: span 6;  grid-row: span 3; }
     .tile-app         { grid-column: span 3;  grid-row: span 2; }
+    .tile-app-lg      { grid-column: span 6;  grid-row: span 4; }  /* one large tile + 2x2 medium tiles = 12x4 block */
     .tile-cred-toggle { grid-column: span 12; grid-row: span 2; }
 
     .tile-blue     { background: var(--c-blue); }
@@ -196,6 +197,8 @@
     /* Hero name tile gets bigger type */
     .tile-name .tile-title { font-size: 1.9rem; font-weight: 700; }
     .tile-name .tile-sub { font-size: 1rem; }
+    .tile-app-lg .tile-title { font-size: 1.5rem; font-weight: 700; }
+    .tile-app-lg .tile-sub { font-size: 0.95rem; }
 
     ul.tile-list { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
     ul.tile-list li { margin-bottom: 0.4rem; }
@@ -270,7 +273,7 @@
         /* Collapse to a 4-column grid; tiles size to their content instead of a fixed square */
         .tile-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: auto; }
         .tile { grid-row: auto; height: auto; min-height: var(--u); overflow: visible; }
-        .tile-name, .tile-about, .tile-cred-toggle, .tile-project { grid-column: span 4; }
+        .tile-name, .tile-about, .tile-cred-toggle, .tile-project, .tile-app-lg { grid-column: span 4; }
         .tile-social, .tile-app { grid-column: span 2; }
 
         .cert-table thead { display: none; }
@@ -311,8 +314,8 @@
         <span class="nav-name">MK</span>
         <div class="nav-links">
             <a href="#about">About</a>
-            <a href="#projects">Projects</a>
             <a href="#apps">Apps</a>
+            <a href="#projects">Projects</a>
             <a href="#credentials">Credentials</a>
         </div>
     </div>
@@ -353,6 +356,33 @@
     </div>
 </section>
 
+<section id="apps">
+    <p class="section-title">Client-Side Apps</p>
+    <p class="section-note">Browser-based tools that run entirely on the client, hosted on kochetovmike.github.io.</p>
+    <div class="tile-grid">
+        <a href="https://kochetovmike.github.io/netspeedtest/" class="tile tile-app-lg tile-blue" target="_blank">
+            <span class="tile-title">Netspeedtest</span>
+            <span class="tile-sub">Simple network testing tool</span>
+        </a>
+        <a href="https://kochetovmike.github.io/browsertools" class="tile tile-app tile-teal" target="_blank">
+            <span class="tile-title">OneTabTools</span>
+            <span class="tile-sub">Format &amp; file converting</span>
+        </a>
+        <a href="https://kochetovmike.github.io/drawio/" class="tile tile-app tile-magenta" target="_blank">
+            <span class="tile-title">Draw.io</span>
+            <span class="tile-sub">Alternative host on my Pages</span>
+        </a>
+        <a href="https://kochetovmike.github.io/browserboard/" class="tile tile-app tile-green" target="_blank">
+            <span class="tile-title">Browserboard</span>
+            <span class="tile-sub">Classic games, incl. chess &amp; checkers, run right on your machine</span>
+        </a>
+        <a href="https://kochetovmike.github.io/jspaint/" class="tile tile-app tile-purple" target="_blank">
+            <span class="tile-title">JS Paint</span>
+            <span class="tile-sub">Alternative host on my Pages</span>
+        </a>
+    </div>
+</section>
+
 <section id="projects">
     <p class="section-title">Projects</p>
     <div class="tile-grid">
@@ -366,33 +396,6 @@
             <p class="tile-desc">Vienna hub of the World Economic Forum's Global Shapers Community, a global network of young changemakers under 30 driving collaborative action on local social challenges. I serve as IT administrator for the hub's Google and Azure workspaces, as well as the website.</p>
             <a href="https://www.globalshapersvienna.org/" class="tile-btn" target="_blank">Global Shapers Vienna</a>
         </div>
-    </div>
-</section>
-
-<section id="apps">
-    <p class="section-title">Client-Side Apps</p>
-    <p class="section-note">Browser-based tools that run entirely on the client, hosted on kochetovmike.github.io.</p>
-    <div class="tile-grid">
-        <a href="https://kochetovmike.github.io/browsertools" class="tile tile-app tile-teal" target="_blank">
-            <span class="tile-title">OneTabTools</span>
-            <span class="tile-sub">Format &amp; file converting</span>
-        </a>
-        <a href="https://kochetovmike.github.io/browserboard/" class="tile tile-app tile-green" target="_blank">
-            <span class="tile-title">Browserboard</span>
-            <span class="tile-sub">Classic games, incl. chess &amp; checkers, run right on your machine</span>
-        </a>
-        <a href="https://kochetovmike.github.io/drawio/" class="tile tile-app tile-magenta" target="_blank">
-            <span class="tile-title">Draw.io</span>
-            <span class="tile-sub">Alternative host on my Pages</span>
-        </a>
-        <a href="https://kochetovmike.github.io/jspaint/" class="tile tile-app tile-purple" target="_blank">
-            <span class="tile-title">JS Paint</span>
-            <span class="tile-sub">Alternative host on my Pages</span>
-        </a>
-        <a href="https://kochetovmike.github.io/netspeedtest/" class="tile tile-app tile-blue" target="_blank">
-            <span class="tile-title">Netspeedtest</span>
-            <span class="tile-sub">Simple network testing tool</span>
-        </a>
     </div>
 </section>
 
