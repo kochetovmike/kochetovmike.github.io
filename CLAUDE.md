@@ -21,7 +21,7 @@ Personal static one-pager for Mikhail Kochetov. Hub linking social/professional 
 
 1. Header — name, handle, social links (GitHub, LinkedIn, Instagram, X)
 2. About Me — short personal/professional bio
-3. Mini-Apps — Windows-style tile block: one large tile (netspeedtest) + 2x2 medium tiles (browsertools, drawio, browserboard, jspaint)
+3. Mini-Apps — Windows-style tile block: one large tile (netspeedtest) + 2x2 medium tiles (browsertools, drawio, browserboard, jspaint) + one full-width tile (omnibrief)
 4. Projects — AIM, Global Shapers Vienna (one row)
 5. Credentials — expandable table of certifications (Microsoft, Google, Palantir, Appian, Bloomberg)
 6. Footer — copyright
