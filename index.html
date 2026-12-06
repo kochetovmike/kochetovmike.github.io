@@ -248,6 +248,14 @@
     }
     .cert-table a:hover { color: #a7dbff; }
 
+    /* ===== Mini-Apps table (always expanded; reuses .cert-table) ===== */
+    .app-table th:nth-child(1) { width: 24%; }
+    .app-table th:nth-child(3) { width: 16%; }
+    .app-table tbody td { vertical-align: top; }
+    .app-table .app-date,
+    .app-table .app-release { display: block; }
+    .app-table .app-release { margin-top: 0.15rem; font-size: 0.85rem; width: fit-content; }
+
     /* ===== Footer ===== */
     footer {
         text-align: center;
@@ -302,6 +310,10 @@
             letter-spacing: 0.03em;
             min-width: 70px;
         }
+        .app-table tbody td[data-label="Description"] { display: block; }
+        .app-table tbody td[data-label="Description"]::before { display: block; margin-bottom: 0.2rem; }
+        .app-table tbody td[data-label="Latest Update"] { text-align: right; }
+        .app-table .app-release { margin-left: auto; }
         .cert-table tbody td[data-label="URL"]:not(:has(a)),
         .cert-table tbody td.no-link { display: none; }
     }
@@ -358,32 +370,62 @@
 
 <section id="apps">
     <p class="section-title">Mini-Apps</p>
-    <p class="section-note">Browser-based tools that run entirely on the client, hosted on kochetovmike.github.io.</p>
+    <p class="section-note">Lightweight tools and apps, hosted on kochetovmike.github.io.</p>
     <div class="tile-grid">
-        <a href="https://kochetovmike.github.io/netspeedtest/" class="tile tile-app-lg tile-blue" target="_blank">
-            <span class="tile-title">Netspeedtest</span>
-            <span class="tile-sub">Simple network testing tool</span>
-        </a>
-        <a href="https://kochetovmike.github.io/browsertools" class="tile tile-app tile-teal" target="_blank">
-            <span class="tile-title">OneTabTools</span>
-            <span class="tile-sub">Format &amp; file converting</span>
-        </a>
-        <a href="https://kochetovmike.github.io/drawio/" class="tile tile-app tile-magenta" target="_blank">
-            <span class="tile-title">Draw.io</span>
-            <span class="tile-sub">Alternative host on my Pages</span>
-        </a>
-        <a href="https://kochetovmike.github.io/browserboard/" class="tile tile-app tile-green" target="_blank">
-            <span class="tile-title">Browserboard</span>
-            <span class="tile-sub">Classic games, incl. chess &amp; checkers, run right on your machine</span>
-        </a>
-        <a href="https://kochetovmike.github.io/jspaint/" class="tile tile-app tile-purple" target="_blank">
-            <span class="tile-title">JS Paint</span>
-            <span class="tile-sub">Alternative host on my Pages</span>
-        </a>
-        <a href="https://kochetovmike.github.io/omnibrief/" class="tile tile-app-lg tile-red" target="_blank">
-            <span class="tile-title">Omnibrief</span>
-            <span class="tile-sub">Multichannel news aggregator: vulnerabilities, tenders, research &amp; alerts from open sources, via web, Atom &amp; Telegram</span>
-        </a>
+        <div class="tile tile-cred-toggle tile-blue">
+            <span class="tile-title">Mini-Apps</span>
+            <span class="tile-sub">Latest update is pulled live from each app's GitHub repository</span>
+        </div>
+    </div>
+    <div class="cert-panel">
+        <div class="cert-table-wrap">
+        <table id="app-list" class="cert-table app-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Latest Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Name"><a href="https://kochetovmike.github.io/aiodk" target="_blank" rel="noopener">aiodk - All-in-One Device Kit</a></td>
+                    <td data-label="Description">One light, portable app with a set of device utilities: check device and port statistics, format storage, and much more.</td>
+                    <td data-label="Latest Update" data-repo="aiodk" data-release><span class="app-date">2026-12-06</span><a class="app-release" href="https://github.com/kochetovmike/aiodk/releases/tag/v0.2.6" target="_blank" rel="noopener">v0.2.6</a></td>
+                </tr>
+                <tr>
+                    <td data-label="Name"><a href="https://kochetovmike.github.io/netspeedtest/" target="_blank" rel="noopener">Netspeedtest</a></td>
+                    <td data-label="Description">Simple network testing tool</td>
+                    <td data-label="Latest Update" data-repo="netspeedtest"><span class="app-date">2026-11-14</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Name"><a href="https://kochetovmike.github.io/browsertools" target="_blank" rel="noopener">OneTabTools</a></td>
+                    <td data-label="Description">Format &amp; file converting</td>
+                    <td data-label="Latest Update" data-repo="browsertools"><span class="app-date">2026-03-28</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Name"><a href="https://kochetovmike.github.io/drawio/" target="_blank" rel="noopener">Draw.io</a></td>
+                    <td data-label="Description">Alternative host on my Pages</td>
+                    <td data-label="Latest Update" data-repo="drawio"><span class="app-date">2026-08-16</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Name"><a href="https://kochetovmike.github.io/browserboard/" target="_blank" rel="noopener">Browserboard</a></td>
+                    <td data-label="Description">Classic games, incl. chess &amp; checkers, run right on your machine</td>
+                    <td data-label="Latest Update" data-repo="browserboard"><span class="app-date">2026-11-03</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Name"><a href="https://kochetovmike.github.io/jspaint/" target="_blank" rel="noopener">JS Paint</a></td>
+                    <td data-label="Description">Alternative host on my Pages</td>
+                    <td data-label="Latest Update" data-repo="jspaint"><span class="app-date">2026-04-10</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Name"><a href="https://kochetovmike.github.io/omnibrief/" target="_blank" rel="noopener">Omnibrief</a></td>
+                    <td data-label="Description">Multichannel news aggregator: vulnerabilities, tenders, research &amp; alerts from open sources, via web, Atom &amp; Telegram</td>
+                    <td data-label="Latest Update" data-repo="omnibrief"><span class="app-date">2026-11-21</span></td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
     </div>
 </section>
 
@@ -553,6 +595,37 @@
         btn.addEventListener('click', toggle);
         btn.addEventListener('keydown', function(e){
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+    })();
+
+    /* Mini-Apps: pull latest update from GitHub (release if data-release, else last commit on the default branch).
+       The static values in each cell stay as a fallback if the API is unreachable or rate-limited. */
+    (function(){
+        if (!window.fetch) return;
+        var api = 'https://api.github.com/repos/kochetovmike/';
+        var cells = document.querySelectorAll('.app-table td[data-repo]');
+        Array.prototype.forEach.call(cells, function(cell){
+            var repo = cell.getAttribute('data-repo');
+            var date = cell.querySelector('.app-date');
+            var isRelease = cell.hasAttribute('data-release');
+            fetch(api + repo + (isRelease ? '/releases/latest' : '/commits?per_page=1'))
+                .then(function(r){ return r.ok ? r.json() : null; })
+                .then(function(d){
+                    if (!d) return;
+                    if (isRelease) {
+                        if (!d.tag_name) return;
+                        var link = cell.querySelector('.app-release');
+                        if (date && d.published_at) date.textContent = d.published_at.slice(0, 10);
+                        if (link) {
+                            link.textContent = d.tag_name;
+                            if (d.html_url) link.href = d.html_url;
+                        }
+                    } else {
+                        var c = d[0] && d[0].commit && d[0].commit.committer;
+                        if (date && c && c.date) date.textContent = c.date.slice(0, 10);
+                    }
+                })
+                .catch(function(){});
         });
     })();
 </script>

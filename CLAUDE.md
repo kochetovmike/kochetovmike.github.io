@@ -21,7 +21,7 @@ Personal static one-pager for Mikhail Kochetov. Hub linking social/professional 
 
 1. Header — name, handle, social links (GitHub, LinkedIn, Instagram, X)
 2. About Me — short personal/professional bio
-3. Mini-Apps — Windows-style tile block: two rows of 2:1 + 1:1 + 1:1 / 1:1 + 1:1 + 2:1 (netspeedtest, browsertools, drawio / browserboard, jspaint, omnibrief)
+3. Mini-Apps — always-expanded table (Name w/ embedded link | Description | Latest Update), reusing `.cert-table` styles: aiodk, netspeedtest, browsertools, drawio, browserboard, jspaint, omnibrief. Latest Update is fetched from the GitHub API on load (latest release for `data-release` cells, otherwise last commit date); static values in the cells are the fallback.
 4. Projects — AIM, Global Shapers Vienna (one row)
 5. Credentials — expandable table of certifications (Microsoft, Google, Palantir, Appian, Bloomberg)
 6. Footer — copyright
