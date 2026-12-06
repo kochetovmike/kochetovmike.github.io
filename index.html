@@ -12,7 +12,7 @@
 
 <style>
     :root {
-        --u: 84px;
+        --u: 92px;
         --gap: 4px;
         --bg: #171717;
         --nav-bg: #0e0e0e;
@@ -36,6 +36,7 @@
     html {
         background: var(--bg);
         scroll-padding-top: 0;
+        font-size: 110%;
     }
 
     body {
@@ -63,10 +64,10 @@
     }
 
     .nav-inner {
-        max-width: 1200px;
+        max-width: 1320px;
         margin: auto;
         padding: 0 2rem;
-        height: 52px;
+        height: 57px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -105,7 +106,7 @@
 
     /* ===== Layout ===== */
     header.hero, section, footer {
-        max-width: 1200px;
+        max-width: 1320px;
         margin: auto;
         padding: 2rem 2rem;
     }
@@ -173,6 +174,7 @@
 
     .tile-title { font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
     .tile-sub { font-size: 0.85rem; color: rgba(255, 255, 255, 0.85); margin-top: 0.15rem; }
+    .tile-note { margin-bottom: auto; font-size: 0.72rem; font-style: italic; color: rgba(255, 255, 255, 0.75); line-height: 1.3; }
     .tile-desc { font-size: 0.85rem; color: rgba(255, 255, 255, 0.88); line-height: 1.4; margin: 0.4rem 0 0; }
 
     /* Sizes sized per section so a row's spans always sum to 12 */
@@ -248,7 +250,7 @@
     }
     .cert-table a:hover { color: #a7dbff; }
 
-    /* ===== Mini-Apps table (always expanded; reuses .cert-table) ===== */
+    /* ===== Software table (always expanded; reuses .cert-table) ===== */
     .app-table th:nth-child(1) { width: 24%; }
     .app-table th:nth-child(3) { width: 16%; }
     .app-table tbody td { vertical-align: top; }
@@ -272,7 +274,7 @@
 
     /* ===== Mobile (<= 640px) ===== */
     @media (max-width: 640px) {
-        :root { --u: 70px; }
+        :root { --u: 76px; }
         .site-nav { margin-top: 0.75rem; padding: 0 0.75rem; }
         .nav-inner { padding: 0 1.25rem; }
         .nav-links { gap: 1rem; }
@@ -325,8 +327,7 @@
     <div class="nav-inner">
         <span class="nav-name">MK</span>
         <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#apps">Apps</a>
+            <a href="#apps">Software</a>
             <a href="#projects">Projects</a>
             <a href="#credentials">Credentials</a>
         </div>
@@ -337,12 +338,14 @@
     <div class="tile-grid">
         <div class="tile tile-name tile-red">
             <span class="tile-title">Michael Kochetov</span>
-            <span class="tile-sub">Lorem ipsum dolor sit amet</span>
+            <span class="tile-sub">IT Enthusiast, Developer and Entrepreneur</span>
         </div>
         <a href="https://github.com/kochetovmike" class="tile tile-social tile-graphite" target="_blank">
+            <span class="tile-note">For software projects</span>
             <span class="tile-title">GitHub</span>
         </a>
         <a href="https://linkedin.com/in/kochetovmike" class="tile tile-social tile-blue2" target="_blank">
+            <span class="tile-note">For professional inquiries</span>
             <span class="tile-title">LinkedIn</span>
         </a>
         <a href="https://www.instagram.com/kochetovmike/" class="tile tile-social tile-magenta" target="_blank">
@@ -354,26 +357,12 @@
     </div>
 </header>
 
-<section id="about">
-    <p class="section-title">About</p>
-    <div class="tile-grid">
-        <div class="tile tile-about tile-green">
-            <span class="tile-title">About Me</span>
-            <ul class="tile-list">
-                <li>Professionally, on a mission to build resilient, lasting systems that serve humanity.</li>
-                <li>Personally, enjoy hiking/cycling/jogging, trying out new sorts of coffee, and photography (mostly architecture).</li>
-                <li>Lifelong learner, open to discovering new fundamental concepts/tools/frameworks.</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
 <section id="apps">
-    <p class="section-title">Mini-Apps</p>
+    <p class="section-title">Software</p>
     <p class="section-note">Lightweight tools and apps, hosted on kochetovmike.github.io.</p>
     <div class="tile-grid">
         <div class="tile tile-cred-toggle tile-blue">
-            <span class="tile-title">Mini-Apps</span>
+            <span class="tile-title">Software</span>
             <span class="tile-sub">Latest update is pulled live from each app's GitHub repository</span>
         </div>
     </div>
@@ -598,7 +587,7 @@
         });
     })();
 
-    /* Mini-Apps: pull latest update from GitHub (release if data-release, else last commit on the default branch).
+    /* Software: pull latest update from GitHub (release if data-release, else last commit on the default branch).
        The static values in each cell stay as a fallback if the API is unreachable or rate-limited. */
     (function(){
         if (!window.fetch) return;

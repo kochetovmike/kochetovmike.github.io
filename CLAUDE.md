@@ -19,12 +19,11 @@ Personal static one-pager for Mikhail Kochetov. Hub linking social/professional 
 
 ## Content Sections (in order)
 
-1. Header — name, handle, social links (GitHub, LinkedIn, Instagram, X)
-2. About Me — short personal/professional bio
-3. Mini-Apps — always-expanded table (Name w/ embedded link | Description | Latest Update), reusing `.cert-table` styles: aiodk, netspeedtest, browsertools, drawio, browserboard, jspaint, omnibrief. Latest Update is fetched from the GitHub API on load (latest release for `data-release` cells, otherwise last commit date); static values in the cells are the fallback.
-4. Projects — AIM, Global Shapers Vienna (one row)
-5. Credentials — expandable table of certifications (Microsoft, Google, Palantir, Appian, Bloomberg)
-6. Footer — copyright
+1. Header — name, tagline, social links (GitHub, LinkedIn, Instagram, X); GitHub and LinkedIn tiles carry a small `.tile-note` in the top-left corner
+2. Software (`#apps`) — always-expanded table (Name w/ embedded link | Description | Latest Update), reusing `.cert-table` styles: aiodk, netspeedtest, browsertools, drawio, browserboard, jspaint, omnibrief. Latest Update is fetched from the GitHub API on load (latest release for `data-release` cells, otherwise last commit date); static values in the cells are the fallback.
+3. Projects — AIM, Global Shapers Vienna (one row)
+4. Credentials — expandable table of certifications (Microsoft, Google, Palantir, Appian, Bloomberg)
+5. Footer — copyright
 
 ## Editing Rules
 
