@@ -380,7 +380,7 @@
                 <tr>
                     <td data-label="Name"><a href="https://rigvet.com" target="_blank" rel="noopener">Rigvet</a></td>
                     <td data-label="Description">All-in-one device utility tool (available on Windows, incl. Microsoft Store).</td>
-                    <td data-label="Latest Update"><span class="app-release">v0.4.2</span></td>
+                    <td data-label="Latest Update" data-repo="rigvet/rigvet" data-release><span class="app-date">2026-12-09</span><a class="app-release" href="https://github.com/rigvet/rigvet/releases/tag/v0.4.2" target="_blank" rel="noopener">v0.4.2</a></td>
                 </tr>
                 <tr>
                     <td data-label="Name"><a href="https://kochetovmike.github.io/netspeedtest/" target="_blank" rel="noopener">Netspeedtest</a></td>
@@ -388,7 +388,7 @@
                     <td data-label="Latest Update" data-repo="netspeedtest"><span class="app-date">2026-11-14</span></td>
                 </tr>
                 <tr>
-                    <td data-label="Name"><a href="https://kochetovmike.github.io/browsertools" target="_blank" rel="noopener">OneTabTools</a></td>
+                    <td data-label="Name"><a href="https://kochetovmike.github.io/browsertools" target="_blank" rel="noopener">BrowserTools</a></td>
                     <td data-label="Description">Format &amp; file converting</td>
                     <td data-label="Latest Update" data-repo="browsertools"><span class="app-date">2026-03-28</span></td>
                 </tr>
@@ -591,10 +591,11 @@
        The static values in each cell stay as a fallback if the API is unreachable or rate-limited. */
     (function(){
         if (!window.fetch) return;
-        var api = 'https://api.github.com/repos/kochetovmike/';
+        var api = 'https://api.github.com/repos/';
         var cells = document.querySelectorAll('.app-table td[data-repo]');
         Array.prototype.forEach.call(cells, function(cell){
             var repo = cell.getAttribute('data-repo');
+            if (repo.indexOf('/') === -1) repo = 'kochetovmike/' + repo; /* bare name = own repo; "owner/repo" for others */
             var date = cell.querySelector('.app-date');
             var isRelease = cell.hasAttribute('data-release');
             fetch(api + repo + (isRelease ? '/releases/latest' : '/commits?per_page=1'))
