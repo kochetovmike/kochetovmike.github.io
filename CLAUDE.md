@@ -20,7 +20,7 @@ Personal static one-pager for Mikhail Kochetov. Hub linking social/professional 
 ## Content Sections (in order)
 
 1. Header — name, tagline, social links (GitHub, LinkedIn, Instagram, X); GitHub and LinkedIn tiles carry a small `.tile-note` in the top-left corner
-2. Software (`#apps`) — always-expanded table (Name w/ embedded link | Description | Latest Update), reusing `.cert-table` styles: Rigvet (`data-repo="rigvet/rigvet"`; bare `data-repo` names resolve to `kochetovmike/<name>`), netspeedtest, browsertools, drawio, browserboard, jspaint, omnibrief. Latest Update is fetched from the GitHub API on load (latest release for `data-release` cells, otherwise last commit date); static values in the cells are the fallback.
+2. Software (`#apps`) — always-expanded table (Name w/ embedded link | Description | Latest Update), reusing `.cert-table` styles: Rigvet (`data-repo="rigvet/rigvet"`; bare `data-repo` names resolve to `kochetovmike/<name>`), netspeedtest, browsertools, drawio, browserboard, browserpad, browserbudget, jspaint, omnibrief. Latest Update is fetched from the GitHub API on load (latest release for `data-release` cells, otherwise last commit date); static values in the cells are the fallback.
 3. Projects — AIM, Global Shapers Vienna (one row)
 4. Credentials — expandable table of certifications (Microsoft, Google, Palantir, Appian, Bloomberg)
 5. Footer — copyright
